@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveReady | Student Dashboard</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Chart.js for Score History -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/branding/favicon.svg">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header d-flex justify-content-between align-items-center">
+        <a class="brand-logo" href="index.html">
+          <img src="assets/images/branding/driveready-logo.svg" alt="DriveReady Logo" class="logo-light">
+          <img src="assets/images/branding/driveready-logo-dark.svg" alt="DriveReady Logo" class="logo-dark">
+        </a>
+        <button class="btn btn-sm btn-light d-lg-none" id="sidebar-close"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <div class="sidebar-menu">
+        <small class="text-uppercase text-muted fw-bold tracking-wider mb-2 d-block px-3">Main Menu</small>
+        <a href="#" class="nav-link active" data-target="dashboard-home"><i class="fas fa-home fa-fw"></i> Dashboard</a>
+        <a href="#" class="nav-link" data-target="profile-section"><i class="fas fa-user fa-fw"></i> My Profile</a>
+        
+        <small class="text-uppercase text-muted fw-bold tracking-wider mt-4 mb-2 d-block px-3">Learning</small>
+        <a href="#" class="nav-link" data-target="mock-test-section"><i class="fas fa-laptop-code fa-fw"></i> Theory Mock Tests</a>
+        <a href="#" class="nav-link" data-target="scores-section"><i class="fas fa-chart-line fa-fw"></i> My Scores</a>
+        <a href="#" class="nav-link" data-target="materials-section"><i class="fas fa-file-pdf fa-fw"></i> Study Materials</a>
+        
+        <small class="text-uppercase text-muted fw-bold tracking-wider mt-4 mb-2 d-block px-3">Practical</small>
+        <a href="#" class="nav-link" data-target="sessions-section"><i class="fas fa-calendar-check fa-fw"></i> Practice Sessions</a>
+        <a href="#" class="nav-link" data-target="booking-section"><i class="fas fa-car fa-fw"></i> Book Test Slot</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-link text-danger d-flex align-items-center gap-3 fw-bold" id="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      
+      <!-- Top Header -->
+      <header class="dashboard-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+          <h5 class="mb-0 fw-bold d-none d-md-block">Student Portal</h5>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" id="theme-toggle" class="btn btn-light rounded-circle"><i class="fas fa-moon"></i></a>
+          <a href="#" id="rtl-toggle" class="btn btn-light rounded-circle" aria-label="Toggle RTL"><i class="fas fa-arrow-left"></i></a>
+          <div class="dropdown">
+            <button class="btn btn-light rounded-circle p-0" type="button" data-bs-toggle="dropdown" style="width: 40px; height: 40px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&q=80" alt="Avatar" class="w-100 h-100 object-fit-cover">
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+              <li><a class="dropdown-item" href="#" onclick="document.querySelector('[data-target=\'profile-section\']').click();">Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="index.html">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Scrollable Area -->
+      <div class="dashboard-content">
+        
+        <!-- ======================= -->
+        <!-- SECTION 1: DASHBOARD HOME -->
+        <!-- ======================= -->
+        <section id="dashboard-home" class="dashboard-section active">
+          <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+              <h2 class="fw-bold mb-1">Welcome back, Alex!</h2>
+              <p class="text-muted mb-0">Here is a summary of your driving preparation progress.</p>
+            </div>
+            <button class="btn-primary-brand" onclick="document.querySelector('[data-target=\'mock-test-section\']').click();">Start Mock Test</button>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-sm-6">
+              <div class="stat-card">
+                <div class="stat-icon bg-primary text-white"><i class="fas fa-clipboard-check"></i></div>
+                <div>
+                  <h3 class="mb-0 fw-bold">12</h3>
+                  <small class="text-muted text-uppercase tracking-wider">Tests Done</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6">
+              <div class="stat-card">
+                <div class="stat-icon bg-secondary text-white"><i class="fas fa-percentage"></i></div>
+                <div>
+                  <h3 class="mb-0 fw-bold">88%</h3>
+                  <small class="text-muted text-uppercase tracking-wider">Avg Score</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6">
+              <div class="stat-card">
+                <div class="stat-icon bg-success text-white"><i class="fas fa-clock"></i></div>
+                <div>
+                  <h3 class="mb-0 fw-bold">14h</h3>
+                  <small class="text-muted text-uppercase tracking-wider">Practice Hours</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-sm-6">
+              <div class="stat-card border-secondary">
+                <div class="w-100">
+                  <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted fw-bold text-uppercase">Overall Progress</small>
+                    <small class="text-secondary fw-bold">75%</small>
+                  </div>
+                  <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-secondary" style="width: 75%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Upcoming Session -->
+            <div class="col-lg-6">
+              <div class="premium-card h-100">
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Upcoming Practice Session</h5>
+                <div class="d-flex align-items-center gap-4 bg-light p-3 rounded-4 border">
+                  <div class="bg-primary text-white rounded text-center p-2" style="width: 70px;">
+                    <h5 class="mb-0 fw-bold">24</h5>
+                    <small>AUG</small>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Advanced Route Practice</h6>
+                    <p class="text-muted small mb-0"><i class="fas fa-clock me-1"></i> 10:00 AM - 12:00 PM</p>
+                    <p class="text-muted small mb-0"><i class="fas fa-user-tie me-1"></i> Inst. John Smith</p>
+                  </div>
+                  <span class="badge bg-success">Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Tests -->
+            <div class="col-lg-6">
+              <div class="premium-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                  <h5 class="fw-bold mb-0">Recent Test Scores</h5>
+                  <a href="#" class="small fw-bold" onclick="document.querySelector('[data-target=\'scores-section\']').click();">View All</a>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <h6 class="mb-1 fw-bold">Mock Test #12</h6>
+                    <small class="text-muted">Aug 10, 2026</small>
+                  </div>
+                  <div class="text-end">
+                    <h6 class="mb-1 fw-bold text-success">94% (Pass)</h6>
+                    <small class="text-muted">47/50 Correct</small>
+                  </div>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-1 fw-bold">Mock Test #11</h6>
+                    <small class="text-muted">Aug 05, 2026</small>
+                  </div>
+                  <div class="text-end">
+                    <h6 class="mb-1 fw-bold text-success">88% (Pass)</h6>
+                    <small class="text-muted">44/50 Correct</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================= -->
+        <!-- SECTION 2: THEORY MOCK TESTS -->
+        <!-- ======================= -->
+        <section id="mock-test-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">Theory Mock Tests</h2>
+          
+          <!-- Test Intro State -->
+          <div id="test-intro" class="premium-card text-center py-5">
+            <i class="fas fa-clipboard-list fa-4x text-primary mb-4"></i>
+            <h3 class="mb-3">Official Format Mock Exam</h3>
+            <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">This test simulates the real theory exam. You will have 45 minutes to answer 50 multiple-choice questions. You need 43 correct answers to pass.</p>
+            <button class="btn-primary-brand btn-lg" id="start-test-btn"><i class="fas fa-play me-2"></i> Start Assessment Now</button>
+          </div>
+
+          <!-- Test Active State (Hidden by default) -->
+          <div id="test-active" class="mock-test-container d-none">
+            <div class="test-header">
+              <div>
+                <span class="opacity-75 small text-uppercase tracking-wider">Progress</span>
+                <h4 class="mb-0 mt-1">Question 14 of 50</h4>
+              </div>
+              <div class="text-end">
+                <span class="opacity-75 small text-uppercase tracking-wider">Time Remaining</span>
+                <h4 class="mb-0 mt-1" id="test-timer"><i class="far fa-clock"></i> 45:00</h4>
+              </div>
+            </div>
+            
+            <div class="progress" style="height: 6px; border-radius: 0;">
+              <div class="progress-bar bg-secondary" style="width: 28%"></div>
+            </div>
+
+            <div class="p-4 p-md-5">
+              <h4 class="mb-4" style="line-height: 1.5;">You are approaching a red traffic light. What should you do if a police officer is signaling you to proceed through the intersection?</h4>
+              
+              <div class="d-grid gap-3 test-options">
+                <button class="btn p-3 d-flex align-items-center gap-3">
+                  <span class="border rounded-circle d-flex align-items-center justify-content-center bg-white text-dark" style="width:30px;height:30px;">A</span>
+                  Stop and wait for the light to turn green.
+                </button>
+                <button class="btn p-3 d-flex align-items-center gap-3">
+                  <span class="border rounded-circle d-flex align-items-center justify-content-center bg-white text-dark" style="width:30px;height:30px;">B</span>
+                  Proceed cautiously through the intersection as directed by the officer.
+                </button>
+                <button class="btn p-3 d-flex align-items-center gap-3">
+                  <span class="border rounded-circle d-flex align-items-center justify-content-center bg-white text-dark" style="width:30px;height:30px;">C</span>
+                  Turn right, as you cannot go straight on a red light.
+                </button>
+                <button class="btn p-3 d-flex align-items-center gap-3">
+                  <span class="border rounded-circle d-flex align-items-center justify-content-center bg-white text-dark" style="width:30px;height:30px;">D</span>
+                  Honk to acknowledge the officer and wait.
+                </button>
+              </div>
+              
+              <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                <button class="btn btn-outline-secondary px-4">Previous</button>
+                <div class="d-flex gap-3">
+                  <button class="btn text-danger fw-bold" id="submit-test-btn">Finish Test Early</button>
+                  <button class="btn-primary-brand px-5">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Results State (Hidden by default) -->
+          <div id="test-results" class="premium-card text-center py-5 d-none">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-4" style="width: 100px; height: 100px;">
+              <i class="fas fa-check fa-3x"></i>
+            </div>
+            <h2 class="mb-2 fw-bold">Congratulations, You Passed!</h2>
+            <p class="text-muted mb-5">You successfully completed Mock Test #13.</p>
+            
+            <div class="row justify-content-center g-4 mb-5 mx-auto" style="max-width: 600px;">
+              <div class="col-4">
+                <h2 class="fw-bold text-primary mb-0">96%</h2>
+                <small class="text-muted text-uppercase">Score</small>
+              </div>
+              <div class="col-4 border-start border-end">
+                <h2 class="fw-bold text-success mb-0">48</h2>
+                <small class="text-muted text-uppercase">Correct</small>
+              </div>
+              <div class="col-4">
+                <h2 class="fw-bold text-danger mb-0">2</h2>
+                <small class="text-muted text-uppercase">Incorrect</small>
+              </div>
+            </div>
+            
+            <div class="d-flex justify-content-center gap-3">
+              <button class="btn btn-outline-primary">Review Answers</button>
+              <button class="btn-secondary-brand" id="retake-test-btn">Take Another Test</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================= -->
+        <!-- SECTION 3: MY SCORES -->
+        <!-- ======================= -->
+        <section id="scores-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">Performance History</h2>
+          
+          <div class="premium-card mb-4">
+            <h5 class="mb-4 fw-bold">Score Progression</h5>
+            <div class="chart-container">
+              <canvas id="scoreChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="premium-card">
+            <h5 class="mb-4 fw-bold">Test Log</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Test Name</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Result</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">Mock Test #12</td>
+                    <td>Aug 10, 2026</td>
+                    <td>94% (47/50)</td>
+                    <td><span class="badge bg-success">Pass</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary">Review</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Mock Test #11</td>
+                    <td>Aug 05, 2026</td>
+                    <td>88% (44/50)</td>
+                    <td><span class="badge bg-success">Pass</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary">Review</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Mock Test #10</td>
+                    <td>Jul 28, 2026</td>
+                    <td>82% (41/50)</td>
+                    <td><span class="badge bg-danger">Fail</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary">Review</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Mock Test #09</td>
+                    <td>Jul 20, 2026</td>
+                    <td>78% (39/50)</td>
+                    <td><span class="badge bg-danger">Fail</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary">Review</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================= -->
+        <!-- SECTION 4: BOOK TEST SLOT -->
+        <!-- ======================= -->
+        <section id="booking-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">Book a Practical Session</h2>
+          
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="premium-card">
+                <form id="dashBookingForm">
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label class="form-label fw-bold">Session Type</label>
+                      <select class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option>Beginner Fundamentals (2h)</option>
+                        <option>Advanced Route Practice (2h)</option>
+                        <option>Mock Practical Test (1h)</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-bold">Instructor</label>
+                      <select class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option>John Smith</option>
+                        <option>Sarah Jenkins</option>
+                        <option>Any Available</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-bold">Date</label>
+                      <input type="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-bold">Time</label>
+                      <select class="form-select" required>
+                        <option value="">Choose slot...</option>
+                        <option>09:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>03:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn-primary-brand w-100">Confirm Booking</button>
+                </form>
+              </div>
+            </div>
+            
+            <div class="col-lg-4 mt-4 mt-lg-0">
+              <div class="premium-card bg-primary text-white">
+                <h5 class="text-white mb-3">Your Balance</h5>
+                <p class="text-white-50 small mb-4">Based on your Complete Package.</p>
+                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-2">
+                  <span>Total Hours</span>
+                  <span class="fw-bold">10 Hrs</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-2">
+                  <span>Used Hours</span>
+                  <span class="fw-bold">4 Hrs</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Remaining</span>
+                  <span class="fw-bold text-secondary">6 Hrs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- SECTION 5: STUDY MATERIALS -->
+        <!-- ======================= -->
+        <section id="materials-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">Study Materials</h2>
+          
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <div class="premium-card text-center p-4 h-100 d-flex flex-column">
+                <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
+                <h5 class="fw-bold">Official Driver's Handbook</h5>
+                <p class="text-muted small flex-grow-1">The complete state guide to laws, signs, and safety rules.</p>
+                <a href="#" class="btn btn-outline-primary btn-sm w-100"><i class="fas fa-download me-2"></i> Download PDF (4.2MB)</a>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div class="premium-card text-center p-4 h-100 d-flex flex-column">
+                <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
+                <h5 class="fw-bold">Road Signs Master Sheet</h5>
+                <p class="text-muted small flex-grow-1">A visual cheat-sheet of every sign you need to know.</p>
+                <a href="#" class="btn btn-outline-primary btn-sm w-100"><i class="fas fa-download me-2"></i> Download PDF (1.5MB)</a>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div class="premium-card text-center p-4 h-100 d-flex flex-column">
+                <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
+                <h5 class="fw-bold">Test Day Checklist</h5>
+                <p class="text-muted small flex-grow-1">What to bring, what to expect, and how to calm your nerves.</p>
+                <a href="#" class="btn btn-outline-primary btn-sm w-100"><i class="fas fa-download me-2"></i> Download PDF (0.8MB)</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Placeholder for Profile / Sessions -->
+        <section id="profile-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">My Profile</h2>
+          <div class="premium-card"><p class="text-muted mb-0">Profile management goes here.</p></div>
+        </section>
+        <section id="sessions-section" class="dashboard-section">
+          <h2 class="fw-bold mb-4">Practice Sessions Log</h2>
+          <div class="premium-card"><p class="text-muted mb-0">Past and upcoming practice sessions list goes here.</p></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/main.js"></script> <!-- Keep main.js for theme/rtl toggle -->
+</body>
+</html>
+

@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveReady | Booking</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/branding/favicon.svg">
+</head>
+<body>
+
+  <div id="global-header"></div>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="section-padding position-relative text-center d-flex align-items-center reveal" style="min-height: 40vh; background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1503376710356-950c4bb22687?w=1600&q=80'); background-size: cover; background-position: center;">
+      <div class="container position-relative z-1 py-5">
+        <h1 class="display-4 fw-bold text-white mb-3">Book Your Session</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 600px;">Schedule your practical driving sessions online. Fast, easy, and confirmed instantly.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Booking Form Workflow -->
+    <section class="section-padding bg-surface" style="margin-top: -60px; position: relative; z-index: 10;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 reveal">
+            <div class="premium-card p-4 p-md-5">
+              <form id="bookingForm" class="needs-validation" novalidate>
+                
+                <!-- Step 1: Personal Details -->
+                <h4 class="mb-4 text-primary border-bottom pb-2">1. Personal Details</h4>
+                <div class="row g-3 mb-5">
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <input type="text" class="form-control form-control-lg" required>
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Email Address</label>
+                    <input type="email" class="form-control form-control-lg" required>
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Phone Number</label>
+                    <input type="tel" class="form-control form-control-lg" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Do you have a Learner's Permit?</label>
+                    <select class="form-select form-select-lg" required>
+                      <option value="">Select option</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Step 2: Training Preferences -->
+                <h4 class="mb-4 text-primary border-bottom pb-2">2. Training Preferences</h4>
+                <div class="row g-3 mb-5">
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Training Type</label>
+                    <select class="form-select form-select-lg" required>
+                      <option value="">Select type</option>
+                      <option value="beginner">Beginner Lesson (2 Hours)</option>
+                      <option value="advanced">Advanced Route Practice (2 Hours)</option>
+                      <option value="mock">Mock Practical Exam (1 Hour)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Preferred Vehicle Type</label>
+                    <select class="form-select form-select-lg" required>
+                      <option value="">Select transmission</option>
+                      <option value="automatic">Automatic</option>
+                      <option value="manual">Manual</option>
+                    </select>
+                  </div>
+                  <div class="col-md-12">
+                    <label class="form-label fw-bold">Preferred Instructor (Optional)</label>
+                    <select class="form-select form-select-lg">
+                      <option value="">Any Available Instructor</option>
+                      <option value="john">John Smith</option>
+                      <option value="sarah">Sarah Jenkins</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Step 3: Date & Time -->
+                <h4 class="mb-4 text-primary border-bottom pb-2">3. Select Date & Time</h4>
+                <div class="row g-3 mb-5">
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Date</label>
+                    <input type="date" class="form-control form-control-lg" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Time Slot</label>
+                    <select class="form-select form-select-lg" required>
+                      <option value="">Select time</option>
+                      <option value="09:00">09:00 AM - 11:00 AM</option>
+                      <option value="12:00">12:00 PM - 02:00 PM</option>
+                      <option value="15:00">03:00 PM - 05:00 PM</option>
+                    </select>
+                  </div>
+                  <div class="col-md-12">
+                    <label class="form-label fw-bold">Additional Notes</label>
+                    <textarea class="form-control" rows="3"></textarea>
+                  </div>
+                </div>
+
+                <!-- Step 4: Submit -->
+                <div class="text-center pt-3 border-top">
+                  <button type="submit" class="btn-primary-brand btn-lg px-5">Confirm Booking Request</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Client-side Validation Script for Booking -->
+    <script>
+      (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              } else {
+                event.preventDefault();
+                alert('Booking successfully submitted! (Demo)');
+                form.reset();
+                form.classList.remove('was-validated');
+                return;
+              }
+              form.classList.add('was-validated')
+            }, false)
+          })
+      })()
+    </script>
+  </main>
+  
+  <div id="global-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
