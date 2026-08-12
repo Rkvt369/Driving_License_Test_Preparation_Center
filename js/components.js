@@ -49,9 +49,9 @@ const globalFooterHTML = `
           </a>
           <p class="mb-4 text-muted">Premium driving test preparation center dedicated to producing safe, confident, and highly skilled drivers through modern training techniques.</p>
           <div class="d-flex gap-3">
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
         <div class="col-lg-2 col-md-6">
@@ -102,7 +102,7 @@ const globalFooterHTML = `
               <a href="#" class="text-muted" style="font-size: 0.875rem;">Privacy Policy</a>
               <a href="#" class="text-muted" style="font-size: 0.875rem;">Terms of Service</a>
             </div>
-            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="btn btn-sm text-white rounded-circle shadow-sm" style="background-color: var(--secondary); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" title="Back to Top">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="btn btn-sm text-white rounded-circle shadow-sm flex-shrink-0" style="background-color: var(--secondary); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" title="Back to Top">
               <i class="fas fa-chevron-up"></i>
             </a>
           </div>

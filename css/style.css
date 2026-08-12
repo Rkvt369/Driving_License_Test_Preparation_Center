@@ -116,6 +116,18 @@ img {
   color: var(--secondary);
 }
 
+.btn-outline-white {
+  background-color: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline-white:hover {
+  background-color: #fff;
+  color: var(--primary);
+  border-color: #fff;
+}
+
 /* Navbar */
 .navbar-brand {
   font-weight: 800;
