@@ -47,7 +47,7 @@ function updateRTLIcon(dir) {
   rtlToggles.forEach(toggle => {
     const icon = toggle.querySelector('i');
     if (icon) {
-      icon.className = dir === 'rtl' ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+      icon.className = 'fas fa-right-left';
     }
   });
 }

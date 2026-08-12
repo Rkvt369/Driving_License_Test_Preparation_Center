@@ -1,5 +1,5 @@
 const globalHeaderHTML = `
-  <header>
+  <header class="site-header">
     <nav class="navbar navbar-expand-xl">
       <div class="container">
         <!-- Logo -->
@@ -29,13 +29,15 @@ const globalHeaderHTML = `
           <!-- Actions -->
           <div class="d-flex align-items-center gap-3">
             <a href="#" id="theme-toggle" class="nav-link" aria-label="Toggle Theme"><i class="fas fa-moon"></i></a>
-            <a href="#" id="rtl-toggle" class="nav-link" aria-label="Toggle RTL"><i class="fas fa-arrow-left"></i></a>
+            <a href="#" id="rtl-toggle" class="nav-link" aria-label="Toggle RTL"><i class="fas fa-right-left"></i></a>
             <a href="register.html" class="btn-primary-brand btn-sm">Sign Up</a>
           </div>
         </div>
       </div>
     </nav>
   </header>
+  <!-- Spacer to prevent content from hiding behind the fixed header -->
+  <div class="header-spacer" style="height: 76px; display: block;"></div>
 `;
 
 const globalFooterHTML = `
@@ -49,9 +51,9 @@ const globalFooterHTML = `
           </a>
           <p class="mb-4 text-muted">Premium driving test preparation center dedicated to producing safe, confident, and highly skilled drivers through modern training techniques.</p>
           <div class="d-flex gap-3">
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle flex-shrink-0" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
         <div class="col-lg-2 col-md-6">
@@ -102,7 +104,7 @@ const globalFooterHTML = `
               <a href="#" class="text-muted" style="font-size: 0.875rem;">Privacy Policy</a>
               <a href="#" class="text-muted" style="font-size: 0.875rem;">Terms of Service</a>
             </div>
-            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="btn btn-sm text-white rounded-circle shadow-sm flex-shrink-0" style="background-color: var(--secondary); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" title="Back to Top">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="text-white rounded-circle shadow-sm flex-shrink-0" style="background-color: var(--secondary); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; text-decoration: none;" title="Back to Top">
               <i class="fas fa-chevron-up"></i>
             </a>
           </div>
