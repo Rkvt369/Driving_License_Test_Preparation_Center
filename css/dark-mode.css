@@ -76,14 +76,27 @@
 }
 
 [data-theme="dark"] .btn-primary-brand {
-  background-color: var(--secondary);
-  border-color: var(--secondary);
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
   color: #fff;
 }
 
 [data-theme="dark"] .btn-primary-brand:hover {
-  background-color: transparent;
-  color: var(--secondary);
+  background-color: #f8fafc;
+  border-color: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="dark"] .btn-outline-white {
+  background-color: transparent !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+[data-theme="dark"] .btn-outline-white:hover {
+  background-color: #fff !important;
+  color: #0f172a !important;
+  border-color: #fff !important;
 }
 
 /* Specific elements for dark mode */
@@ -164,8 +177,15 @@
 [data-theme="dark"] .table td, 
 [data-theme="dark"] .table th {
   background-color: transparent !important;
-  color: inherit;
+  color: var(--text-main) !important;
   border-color: var(--border);
+}
+
+[data-theme="dark"] .table-light {
+  color: var(--text-main) !important;
+}
+[data-theme="dark"] .table-light th {
+  color: var(--text-main) !important;
 }
 
 /* Accordion Arrow Fix */

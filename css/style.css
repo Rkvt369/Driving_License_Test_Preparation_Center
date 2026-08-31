@@ -94,8 +94,9 @@ img {
 }
 
 .btn-primary-brand:hover {
-  background-color: transparent;
-  color: var(--primary);
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+  color: #fff;
 }
 
 .btn-secondary-brand {
@@ -112,8 +113,9 @@ img {
 }
 
 .btn-secondary-brand:hover {
-  background-color: transparent;
-  color: var(--secondary);
+  background-color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+  color: #fff;
 }
 
 .btn-outline-white {
@@ -315,6 +317,15 @@ footer a:hover {
 }
 
 /* Bootstrap Theme Overrides for Robust Dark Mode */
+a.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-primary-brand { color: var(--primary) !important; }
+.text-secondary-brand { color: var(--secondary) !important; }
+.bg-primary-brand { background-color: var(--primary) !important; }
+.bg-secondary-brand { background-color: var(--secondary) !important; }
+
 .text-dark {
   color: var(--text-main) !important;
 }
@@ -470,17 +481,17 @@ img {
 /* Floating Mocktest Card */
 .floating-mocktest-card {
   top: 0;
-  right: 0;
+  left: 0;
   margin-top: 3rem;
-  margin-right: -1rem;
+  margin-left: -1rem;
   width: 250px;
-  transform: translateX(20px);
+  transform: translateX(-10px);
 }
 @media (max-width: 767.98px) {
   .floating-mocktest-card {
     transform: none;
-    margin-right: 0;
-    right: 5%;
+    margin-left: 0;
+    left: 5%;
     width: 220px;
   }
 }
