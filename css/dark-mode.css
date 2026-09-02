@@ -87,6 +87,16 @@
   color: #0f172a;
 }
 
+[data-theme="dark"] .btn-secondary-brand {
+  color: #fff !important;
+}
+
+[data-theme="dark"] .btn-secondary-brand:hover {
+  background-color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+  color: #fff !important;
+}
+
 [data-theme="dark"] .btn-outline-white {
   background-color: transparent !important;
   color: #fff !important;
